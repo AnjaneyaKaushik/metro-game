@@ -17,7 +17,7 @@ export function makeBoss(k, initialPos) {
       "shut-fire",
       "explode",
     ]),
-    k.health(15),
+    k.health(3),
     k.opacity(1),
     {
       pursuitSpeed: 100,
@@ -86,6 +86,20 @@ export function makeBoss(k, initialPos) {
       setEvents() {
         const player = k.get("player", { recursive: true })[0];
 
+        this.hpBarBackground = this.add([
+          k.rect(32, 6),
+          k.color(0, 0, 0),
+          k.pos(0, -20),
+          k.anchor("center"),
+        ]);
+
+        this.hpBar = this.add([
+          k.rect(30, 4),
+          k.color(255, 0, 0),
+          k.pos(-15, -20),
+          k.anchor("left"),
+        ]);
+
         this.onCollide("sword-hitbox", () => {
           k.play("boom");
           this.hurt(1);
@@ -127,7 +141,16 @@ export function makeBoss(k, initialPos) {
 
         this.on("hurt", () => {
           makeBlink(k, this);
+          
+          if (this.hpBar) {
+            this.hpBar.width = (this.hp() / 3) * 30;
+          }
+
           if (this.hp() > 0) return;
+          
+          if (this.hpBarBackground) k.destroy(this.hpBarBackground);
+          if (this.hpBar) k.destroy(this.hpBar);
+
           this.trigger("explode");
         });
       },

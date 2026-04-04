@@ -2,8 +2,9 @@ import { makeBoss } from "../entities/enemyBoss.js";
 import { makeDrone } from "../entities/enemyDrone.js";
 import { makeCartridge } from "../entities/healthCartridge.js";
 import { makePlayer } from "../entities/player.js";
-import { state } from "../state/globalStateManager.js";
+import { state, statePropsEnum } from "../state/globalStateManager.js";
 import { healthBar } from "../ui/healthBar.js";
+import { respawnButton } from "../ui/respawnButton.js";
 
 import {
   setMapColliders,
@@ -73,9 +74,17 @@ export async function room1(
     }
 
     if (position.type === "drone") {
+      if (state.current().defeatedEnemies.includes(position.id)) continue;
+      
       const drone = map.add(makeDrone(k, k.vec2(position.x, position.y)));
       drone.setBehavior();
       drone.setEvents();
+      
+      drone.on("explode", () => {
+        const defeated = state.current().defeatedEnemies;
+        defeated.push(position.id);
+        state.set(statePropsEnum.defeatedEnemies, defeated);
+      });
       continue;
     }
 
@@ -100,4 +109,7 @@ export async function room1(
   healthBar.setEvents();
   healthBar.trigger("update");
   k.add(healthBar);
+
+  respawnButton.setEvents();
+  k.add(respawnButton);
 }

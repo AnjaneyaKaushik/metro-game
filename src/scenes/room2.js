@@ -1,6 +1,7 @@
 import { makeCartridge } from "../entities/healthCartridge.js";
 import { makePlayer } from "../entities/player.js";
 import { healthBar } from "../ui/healthBar.js";
+import { respawnButton } from "../ui/respawnButton.js";
 import {
   setBackgroundColor,
   setMapColliders,
@@ -67,4 +68,7 @@ export function room2(k, roomData, previousSceneData) {
   healthBar.setEvents();
   healthBar.trigger("update");
   k.add(healthBar);
+
+  respawnButton.setEvents();
+  k.add(respawnButton);
 }

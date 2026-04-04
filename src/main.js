@@ -31,7 +31,7 @@ k.scene("intro", () => {
   k.add(
     makeNotificationBox(
       k,
-      "Escape the factory!\nUse arrow keys to move, x to jump, z to attack.\nPress Enter to start!"
+      "Escape the factory!\nUse W to jump, Left/Right Arrows to move, A to attack.\nPress Enter to start!"
     )
   );
   k.onKeyPress("enter", () => {

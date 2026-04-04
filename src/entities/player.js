@@ -32,13 +32,13 @@ export function makePlayer(k) {
 
         this.controlHandlers.push(
           k.onKeyPress((key) => {
-            if (key === "x") {
+            if (key === "w") {
               if (this.curAnim() !== "jump") this.play("jump");
               this.doubleJump();
             }
 
             if (
-              key === "z" &&
+              key === "a" &&
               this.curAnim() !== "attack" &&
               this.isGrounded()
             ) {
